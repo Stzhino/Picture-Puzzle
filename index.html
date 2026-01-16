@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Picture Puzzle - Stephanie and Ryan</title>
+    <link rel="icon" type="image/x-icon" href="piece.ico" />
+    <link rel="stylesheet" href="puzzles/puzzle.css" />
+    <style>
+      img {
+        margin: 5px;
+      }
+      h1 {
+        color: cornflowerblue;
+      }
+    </style>
+    <script>
+      function initialize() {
+        let nodeList = document.querySelectorAll("img");
+        for (let i = 0; i < nodeList.length; i++) {
+          nodeList[i].style.border = `5px outset #9adaff`;
+        }
+      }
+    </script>
+  </head>
+
+  <body onload="initialize();">
+    <h1 style="font-family: Century Gothic;">
+      Picture Puzzle - Home Page
+    </h1>
+    <h3 style="font-family: Century Gothic;">
+      Terrible puzzles to solve. Have fun. Or else.
+    </h3>
+    <div class="home">
+      <div id="item_1">
+        <a href="puzzles/puzzleOne/puzzle1.html">
+          <img
+            src="puzzles/mondorian-upsidedown.png"
+            height="200px"
+            width="200px"
+          />
+          <div class="dropdown-1">
+            <img
+              src="puzzles/mondorian-upsidedown.png"
+              height="400px"
+              width="400px"
+            />
+            <div class="desc">Mondorian but upside-down</div>
+          </div>
+        </a>
+      </div>
+      <div id="item_2">
+        <a href="puzzles/puzzleTwo/puzzle2.html">
+          <img src="puzzles/mondorian.png" height="200px" width="200px" />
+          <div class="dropdown-2">
+            <img src="puzzles/mondorian.png" height="400px" width="400px" />
+            <div class="desc">Or is this one upside-down?</div>
+          </div>
+        </a>
+      </div>
+      <div id="item_3">
+        <a href="puzzles/puzzleThree/puzzle3.html">
+          <img
+            src="puzzles/596-GK_Square_Composition_with_Rays_Painting.jpg"
+            height="200px"
+            width="200px"
+          />
+          <div class="dropdown-3">
+            <img
+              src="puzzles/596-GK_Square_Composition_with_Rays_Painting.jpg"
+              height="400px"
+              width="400px"
+            />
+            <div class="desc">Square Composition with Rays</div>
+          </div>
+        </a>
+      </div>
+      <div id="item_4">
+        <a href="puzzles/puzzleFour/puzzle4.html">
+          <img src="puzzles/p.jpg" height="200px" width="200px" />
+          <div class="dropdown-4">
+            <img src="puzzles/p.jpg" height="400px" width="400px" />
+            <div class="desc">birdie :)</div>
+          </div>
+        </a>
+      </div>
+      <div id="item_5">
+        <a href="puzzles/puzzleFive/puzzle5.html">
+          <img src="puzzles/mona.jpg" height="200px" width="200px" />
+          <div class="dropdown-5">
+            <img src="puzzles/mona.jpg" height="400px" width="400px" />
+            <div class="desc">ms. lisa</div>
+          </div>
+        </a>
+      </div>
+      <div id="item_6">
+        <a href="puzzles/puzzleSix/puzzle6.html">
+          <img src="puzzles/shark.png" height="200px" width="200px" />
+          <div class="dropdown-6">
+            <img src="puzzles/shark.png" height="400px" width="400px" />
+            <div class="desc">sharkie</div>
+          </div>
+        </a>
+      </div>
+      <div id="item_7">
+          <h3>Puzzle Solving Demonstration</h3>
+          <video style = "border: 5px outset #9adaff;" width="480" height="360" controls>
+          <source src="video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+          </video>
+      </div>            
+    </div>
+  </body>
+</html>

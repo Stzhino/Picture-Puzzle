@@ -1,0 +1,15 @@
+PLAN
+
+work out the variables that we need to keep track of
+
+image pieces will each be numbered
+-> backend variable equivalent would be a 2D array
+
+click to shuffle button beneath the image 
+-> randomize an 2D array of nums
+
+solved upon load
+clicked puzzle is considered selected -> visual indication
+second clicked puzzle will switch spots with initially clicked puzzle piece
+display congratulatory message after its been completed
+        

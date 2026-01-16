@@ -1,0 +1,134 @@
+.home {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 300px);
+}
+#item_1 {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+.dropdown-1 {
+  display: none;
+  position: relative;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+#item_1:hover .dropdown-1 {
+  display: block;
+}
+
+#item_2 {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+}
+.dropdown-2 {
+  display: none;
+  position: relative;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+#item_2:hover .dropdown-2 {
+  display: block;
+}
+
+#item_3 {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+.dropdown-3 {
+  display: none;
+  position: relative;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+#item_3:hover .dropdown-3 {
+  display: block;
+}
+
+#item_4 {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+.dropdown-4 {
+  display: none;
+  position: relative;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+#item_4:hover .dropdown-4 {
+  display: block;
+}
+
+#item_5 {
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
+}
+.dropdown-5 {
+  display: none;
+  position: relative;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+#item_5:hover .dropdown-5 {
+  display: block;
+}
+
+#item_6 {
+  grid-column: 2 / 3;
+  grid-row: 3 / 4;
+}
+.dropdown-6 {
+  display: none;
+  position: relative;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+#item_6:hover .dropdown-6 {
+  display: block;
+}
+
+#item_7{
+  grid-column: 4 / 5;
+  grid-row: 1 / 4;
+  align-self: center;
+}
+
+div {
+  text-align: center;
+}
+img.pieces {
+  height: 12%;
+  width: 12%;
+}
+button {
+  padding: 10px;
+  overflow: hidden;
+}
+.popup {
+  width: 300px;
+  background: #fff;
+  border-radius: 6px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 0 30px 30px;
+  color: #333;
+}
+img.house {
+  height: 30px;
+  width: 30px;
+}

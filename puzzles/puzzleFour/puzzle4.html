@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Fourth Puzzle</title>
+    <style></style>
+    <link rel="stylesheet" href="../puzzle.css" />
+    <script src="../puzzle.js"></script>
+    <script>
+      function initialize() {
+        started = false;
+        clickDisplay = document.getElementById("clickCounter");
+        clickCount = 0;
+        // frontend variables
+        piece0pos = document.getElementById("piece0");
+        piece1pos = document.getElementById("piece1");
+        piece2pos = document.getElementById("piece2");
+        piece3pos = document.getElementById("piece3");
+        piece4pos = document.getElementById("piece4");
+        piece5pos = document.getElementById("piece5");
+        piece6pos = document.getElementById("piece6");
+        piece7pos = document.getElementById("piece7");
+        piece8pos = document.getElementById("piece8");
+        piece9pos = document.getElementById("piece9");
+        piece10pos = document.getElementById("piece10");
+        piece11pos = document.getElementById("piece11");
+        piece12pos = document.getElementById("piece12");
+        piece13pos = document.getElementById("piece13");
+        piece14pos = document.getElementById("piece14");
+        piece15pos = document.getElementById("piece15");
+        congrats = document.getElementById("victoryBox");
+        congratsButton = document.getElementById("congratsBut");
+        congratsButton.addEventListener("click", function() {
+        congrats.style.visibility = "hidden";
+        });
+    
+        // backend variables
+        piece0Location = 0;
+        piece1Location = 1;
+        piece2Location = 2;
+        piece3Location = 3;
+        piece4Location = 4;
+        piece5Location = 5;
+        piece6Location = 6;
+        piece7Location = 7;
+        piece8Location = 8;
+        piece9Location = 9;
+        piece10Location = 10;
+        piece11Location = 11;
+        piece12Location = 12;
+        piece13Location = 13;
+        piece14Location = 14;
+        piece15Location = 15;
+
+        currentPos = [
+          piece0Location,
+          piece1Location,
+          piece2Location,
+          piece3Location,
+          piece4Location,
+          piece5Location,
+          piece6Location,
+          piece7Location,
+          piece8Location,
+          piece9Location,
+          piece10Location,
+          piece11Location,
+          piece12Location,
+          piece13Location,
+          piece14Location,
+          piece15Location
+        ]; 
+
+        puzzleFPselected = null;
+        puzzleSPselected = null;
+
+        display();
+      }
+
+      function select(puzzleNum) {
+        if (puzzleFPselected === null) {
+          puzzleFPselected = puzzleNum;
+          if (puzzleNum === 0) {
+            piece0pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 1) {
+            piece1pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 2) {
+            piece2pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 3) {
+            piece3pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 4) {
+            piece4pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 5) {
+            piece5pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 6) {
+            piece6pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 7) {
+            piece7pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 8) {
+            piece8pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 9) {
+            piece9pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 10) {
+            piece10pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 11) {
+            piece11pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 12) {
+            piece12pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 13) {
+            piece13pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 14) {
+            piece14pos.style.outline = "5px solid #e03dde";
+          }
+          if (puzzleNum === 15) {
+            piece15pos.style.outline = "5px solid #e03dde";
+          }
+        } else {
+          puzzleSPselected = puzzleNum;
+          swap(currentPos);
+          puzzleFPselected = null;
+          puzzleSPselected = null;
+          piece0pos.style.outline = "";
+          piece1pos.style.outline = "";
+          piece2pos.style.outline = "";
+          piece3pos.style.outline = "";
+          piece4pos.style.outline = "";
+          piece5pos.style.outline = "";
+          piece6pos.style.outline = "";
+          piece7pos.style.outline = "";
+          piece8pos.style.outline = "";
+          piece9pos.style.outline = "";
+          piece10pos.style.outline = "";
+          piece11pos.style.outline = "";
+          piece12pos.style.outline = "";
+          piece13pos.style.outline = "";
+          piece14pos.style.outline = "";
+          piece15pos.style.outline = "";
+        }
+        display();
+      }
+
+      function swap(arr) {
+        let temp = currentPos[puzzleFPselected];
+        currentPos[puzzleFPselected] = currentPos[puzzleSPselected];
+        currentPos[puzzleSPselected] = temp;
+        let victory = true;
+        for(let i = 0; i < currentPos.length; i++) 
+        {
+         victory = (started && currentPos.at(i) != i) ? false : true;
+         (started && currentPos.at(i) != i) ? i=currentPos.length : i=i;
+          /* if(started && currentPos[i] != i) 
+          {
+            victory = false;
+          } */
+        }
+        if(started && victory) 
+        {
+            congrats.style.visibility = "visible";
+            let audio = new Audio('../../kids.m4a');
+            audio.play();
+        }
+      }
+
+      function display() {
+        for (let i = 0; i < currentPos.length; i++) {
+          if (i === 0) {
+            piece0Location = currentPos[i];
+            replaceImageAtLocation(piece0pos, currentPos[i]);
+          }
+          if (i === 1) {
+            piece1Location = currentPos[i];
+            replaceImageAtLocation(piece1pos, currentPos[i]);
+          } else if (i === 2) {
+            piece2Location = currentPos[i];
+            replaceImageAtLocation(piece2pos, currentPos[i]);
+          } else if (i === 3) {
+            piece3Location = currentPos[i];
+            replaceImageAtLocation(piece3pos, currentPos[i]);
+          } else if (i === 4) {
+            piece4Location = currentPos[i];
+            replaceImageAtLocation(piece4pos, currentPos[i]);
+          } else if (i === 5) {
+            piece5Location = currentPos[i];
+            replaceImageAtLocation(piece5pos, currentPos[i]);
+          } else if (i === 6) {
+            piece6Location = currentPos[i];
+            replaceImageAtLocation(piece6pos, currentPos[i]);
+          } else if (i === 7) {
+            piece7Location = currentPos[i];
+            replaceImageAtLocation(piece7pos, currentPos[i]);
+          } else if (i === 8) {
+            piece8Location = currentPos[i];
+            replaceImageAtLocation(piece8pos, currentPos[i]);
+          } else if (i === 9) {
+            piece9Location = currentPos[i];
+            replaceImageAtLocation(piece9pos, currentPos[i]);
+          } else if (i === 10) {
+            piece10Location = currentPos[i];
+            replaceImageAtLocation(piece10pos, currentPos[i]);
+          } else if (i === 11) {
+            piece11Location = currentPos[i];
+            replaceImageAtLocation(piece11pos, currentPos[i]);
+          } else if (i === 12) {
+            piece12Location = currentPos[i];
+            replaceImageAtLocation(piece12pos, currentPos[i]);
+          } else if (i === 13) {
+            piece13Location = currentPos[i];
+            replaceImageAtLocation(piece13pos, currentPos[i]);
+          } else if (i === 14) {
+            piece14Location = currentPos[i];
+            replaceImageAtLocation(piece14pos, currentPos[i]);
+          } else if (i === 15) {
+            piece15Location = currentPos[i];
+            replaceImageAtLocation(piece15pos, currentPos[i]);
+          }
+          
+        }
+        clickDisplay.innerHTML = `Clicks: ${clickCount}`;
+      }
+      function replaceImageAtLocation(piece, indexOfNewImage) {
+        let imageArr = [
+          "row-1-column-1.png",
+          "row-1-column-2.png",
+          "row-1-column-3.png",
+          "row-1-column-4.png",
+          "row-2-column-1.png",
+          "row-2-column-2.png",
+          "row-2-column-3.png",
+          "row-2-column-4.png",
+          "row-3-column-1.png",
+          "row-3-column-2.png",
+          "row-3-column-3.png",
+          "row-3-column-4.png",
+          "row-4-column-1.png",
+          "row-4-column-2.png",
+          "row-4-column-3.png",
+          "row-4-column-4.png"
+        ];
+        piece.src = imageArr[indexOfNewImage];
+      }
+    </script>
+  </head>
+  <body onload="initialize()">
+    <h1 style="font-family: Century Gothic;">
+      Puzzle 4 - Birds
+      <a href = "../../index.html"><img class=house src="../hous.png"></a>
+    </h1>
+
+    <div id="PuzzleBox">
+      <div>
+        <img
+          class="pieces"
+          onclick="select(0); clickCount++;"
+          id="piece0"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(1); clickCount++;"
+          id="piece1"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(2); clickCount++;"
+          id="piece2"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(3); clickCount++;"
+          id="piece3"
+          src=""
+        />
+      </div>
+      <div>
+        <img
+          class="pieces"
+          onclick="select(4); clickCount++;"
+          id="piece4"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(5); clickCount++;"
+          id="piece5"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(6); clickCount++;"
+          id="piece6"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(7); clickCount++;"
+          id="piece7"
+          src=""
+        />
+      </div>
+      <div>
+        <img
+          class="pieces"
+          onclick="select(8); clickCount++;"
+          id="piece8"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(9); clickCount++;"
+          id="piece9"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(10); clickCount++;"
+          id="piece10"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(11); clickCount++;"
+          id="piece11"
+          src=""
+        />
+      </div>
+      <div>
+        <img
+          class="pieces"
+          onclick="select(12); clickCount++;"
+          id="piece12"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(13); clickCount++;"
+          id="piece13"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(14); clickCount++;"
+          id="piece14"
+          src=""
+        />
+        <img
+          class="pieces"
+          onclick="select(15); clickCount++;"
+          id="piece15"
+          src=""
+        />
+      </div>
+
+      <button onclick="shuffle(currentPos); clickCount=0; started=true; display(); clickCount=0;">
+        Click to Shuffle
+      </button>
+    </div>
+
+    <div id="clickCounter"></div>
+    <div id="victoryBox" class="popup" style="visibility: hidden;">
+      <h2>Congrats, you win!</h2>
+      <button id="congratsBut">OK</button>
+    <div>
+  </body>
+</html>
